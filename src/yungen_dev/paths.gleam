@@ -1,3 +1,5 @@
+import yungen_dev/routes
+
 pub const content_dir = "./content"
 
 pub const pages_dir = "./pages"
@@ -46,4 +48,8 @@ pub fn covers_url() -> String {
 
 pub fn photos_url() -> String {
   "/" <> photos_seg
+}
+
+pub fn not_found_file() -> String {
+  dist_dir <> routes.not_found
 }
