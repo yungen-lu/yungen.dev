@@ -10,8 +10,10 @@ on:
 permissions:
   contents: read
 
+# One deploy at a time; a newer push supersedes an in-flight one. Every run of
+# this workflow publishes the live site (there is no staging project anymore).
 concurrency:
-  group: deploy-staging
+  group: deploy-production
   cancel-in-progress: true
 
 jobs:
