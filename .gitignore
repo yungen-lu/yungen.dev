@@ -10,6 +10,9 @@ erl_crash.dump
 /static/photos
 /static/metadata/annotations.json
 
+# Local Claude context breadcrumb (private; points at the vault brain — not for the public repo).
+/CLAUDE.md
+
 # Terraform (infra/): never commit state or real tfvars (secrets); keep the lock file.
 infra/.terraform/
 infra/*.tfstate
