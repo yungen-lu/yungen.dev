@@ -33,9 +33,12 @@ pub fn main() {
           io.println(
             "Synced " <> int.to_string(n) <> " posts into " <> paths.content_dir,
           )
-        Error(e) -> io.println("Sync failed: " <> e)
+        Error(e) -> panic as { "Sync failed: " <> e }
       }
-    [] -> io.println("usage: gleam run -m yungen_dev/sync -- <vault_dir>")
+    // Both branches below panic for the same reason the build entrypoint does:
+    // exiting 0 on a failed or misinvoked sync let CI carry on and build the
+    // site from stale or empty content.
+    [] -> panic as "usage: gleam run -m yungen_dev/sync -- <vault_dir>"
   }
 }
 
