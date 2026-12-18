@@ -6,12 +6,11 @@ import gleam/option.{Some}
 import gleam/regexp.{Match}
 import gleam/result
 import gleam/string
+import yungen_dev/constant
 
 pub type Summary {
   Summary(title: String, description: String, extract: String)
 }
-
-const user_agent = ""
 
 fn article_regexp() -> regexp.Regexp {
   // <lang>[.m].wikipedia.org/wiki/<title>, title up to a #fragment or ?query.
@@ -45,12 +44,19 @@ pub fn summary_url(article_url: String) -> Result(String, Nil) {
   }
 }
 
+/// The summary request for a Wikipedia article URL, with this site's User-Agent.
+pub fn summary_request(
+  article_url: String,
+) -> Result(request.Request(String), Nil) {
+  use api <- result.try(summary_url(article_url))
+  use req <- result.try(request.to(api) |> result.replace_error(Nil))
+  Ok(request.set_header(req, "user-agent", constant.http_user_agent))
+}
+
 /// Fetch + parse the summary for a Wikipedia article URL. Any failure (non-WP
 /// URL, network error, non-200, unparseable body, empty extract) is `Error(Nil)`.
 pub fn fetch(article_url: String) -> Result(Summary, Nil) {
-  use api <- result.try(summary_url(article_url))
-  use req <- result.try(request.to(api) |> result.replace_error(Nil))
-  let req = request.set_header(req, "user-agent", user_agent)
+  use req <- result.try(summary_request(article_url))
   use resp <- result.try(
     httpc.configure()
     |> httpc.follow_redirects(True)
