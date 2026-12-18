@@ -52,6 +52,9 @@ jobs:
       - name: Test
         run: gleam test
 
+      - name: Drive the dev server
+        run: scripts/verify-site.sh prove
+
       # Persist the external-link annotation cache across runs, so sync only
       # fetches Wikipedia/GitHub for links it hasn't seen before.
       - name: Restore annotation cache
