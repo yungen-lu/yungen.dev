@@ -10,6 +10,6 @@ pub fn main() {
     |> dev.start()
   {
     Ok(Nil) -> io.println("Dev server stopped.")
-    Error(err) -> io.println("Dev server error: " <> error.describe_error(err))
+    Error(err) -> panic as { "Dev server error: " <> error.describe_error(err) }
   }
 }
