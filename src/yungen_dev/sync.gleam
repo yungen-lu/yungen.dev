@@ -35,9 +35,6 @@ pub fn main() {
           )
         Error(e) -> panic as { "Sync failed: " <> e }
       }
-    // Both branches below panic for the same reason the build entrypoint does:
-    // exiting 0 on a failed or misinvoked sync let CI carry on and build the
-    // site from stale or empty content.
     [] -> panic as "usage: gleam run -m yungen_dev/sync -- <vault_dir>"
   }
 }
