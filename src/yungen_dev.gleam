@@ -13,6 +13,9 @@ import yungen_dev/page/not_found
 import yungen_dev/paths
 
 pub fn main() {
+  // Every failure below panics rather than printing. A non-zero exit is what
+  // makes CI's build step fail; printing and returning normally left the
+  // workflow green and let it deploy whatever ./dist happened to hold.
   case blogatto.build(blog.config()) {
     Ok(Nil) -> Nil
     Error(err) -> panic as { "Build failed: " <> error.describe_error(err) }
