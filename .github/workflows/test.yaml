@@ -1,0 +1,40 @@
+name: Test
+
+# Checks PRs before they reach main, where update.yaml deploys to production.
+# Uses no secrets and no vault: the tests pass with an empty ./content.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout site code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Keep these versions in step with update.yaml.
+      - name: Set up Erlang + Gleam
+        uses: erlef/setup-beam@v1
+        with:
+          otp-version: "29.1"
+          gleam-version: "1.18.1"
+          rebar3-version: "3.27.0"
+
+      - name: Install libvips
+        run: sudo apt-get update && sudo apt-get install -y libvips-tools
+
+      - name: Download deps
+        run: gleam deps download
+
+      - name: Test
+        run: gleam test
