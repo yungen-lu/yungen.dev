@@ -7,12 +7,11 @@ import gleam/option.{type Option, None}
 import gleam/regexp.{Match}
 import gleam/result
 import gleam/string
+import yungen_dev/constant
 
 pub type Repo {
   Repo(full_name: String, description: String, language: String, stars: Int)
 }
-
-const user_agent = ""
 
 // github.com paths whose first segment is a site route, not a user/org.
 const reserved_owners = [
@@ -62,15 +61,21 @@ pub fn api_url(url: String) -> Result(String, Nil) {
   Ok("https://api.github.com/repos/" <> owner <> "/" <> repo)
 }
 
+/// The repo-metadata request for a GitHub URL, with this site's User-Agent.
+pub fn repo_request(url: String) -> Result(request.Request(String), Nil) {
+  use api <- result.try(api_url(url))
+  use req <- result.try(request.to(api) |> result.replace_error(Nil))
+  Ok(
+    req
+    |> request.set_header("user-agent", constant.http_user_agent)
+    |> request.set_header("accept", "application/vnd.github+json"),
+  )
+}
+
 /// Fetch + parse repository metadata for a GitHub repo URL. Any failure (non-repo
 /// URL, network error, non-200, unparseable body) is `Error(Nil)`.
 pub fn fetch(url: String) -> Result(Repo, Nil) {
-  use api <- result.try(api_url(url))
-  use req <- result.try(request.to(api) |> result.replace_error(Nil))
-  let req =
-    req
-    |> request.set_header("user-agent", user_agent)
-    |> request.set_header("accept", "application/vnd.github+json")
+  use req <- result.try(repo_request(url))
   use resp <- result.try(
     httpc.configure()
     |> httpc.follow_redirects(True)
