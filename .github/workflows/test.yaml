@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - name: Checkout site code
@@ -26,9 +26,9 @@ jobs:
       - name: Set up Erlang + Gleam
         uses: erlef/setup-beam@v1
         with:
-          otp-version: "29.1"
-          gleam-version: "1.18.1"
-          rebar3-version: "3.27.0"
+          otp-version: "29.2.1"
+          gleam-version: "1.19.2"
+          rebar3-version: "3.28.1"
 
       - name: Install libvips
         run: sudo apt-get update && sudo apt-get install -y libvips-tools

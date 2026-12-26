@@ -1,9 +1,9 @@
 [tools]
 # Match CI (.github/workflows/update.yaml, erlef/setup-beam). Keep in sync: the
 # site is built by CI on these exact versions and deployed straight to prod.
-erlang = "29.1"
-gleam = "1.18.1"
-rebar = "3.27.0"
+erlang = "29.2.1"
+gleam = "1.19.2"
+rebar = "3.28.1"
 wrangler = "latest"
 terraform = "latest"
 
